@@ -1,9 +1,13 @@
 <!-- top-left links to the documents; hidden in print -->
+<script lang="ts">
+	import { base } from '$app/paths'; // the site's sub-path in a static build, e.g. /vellum
+</script>
+
 <nav>
-	<a href="/letter">letter</a>
-	<a href="/homework">homework</a>
-	<a href="/report">report</a>
-	<a href="/article">article</a>
+	<a href="{base}/letter">letter</a>
+	<a href="{base}/homework">homework</a>
+	<a href="{base}/report">report</a>
+	<a href="{base}/article">article</a>
 </nav>
 
 <style>

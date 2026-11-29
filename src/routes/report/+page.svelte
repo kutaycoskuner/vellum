@@ -6,6 +6,8 @@
 	import '@fontsource-variable/jetbrains-mono'; // codes: l (L) and 1 clearly different
 	import { renderMarkdown, splitFrontmatter, waitForImages } from '$lib/paged/markdown';
 	import { paginate } from '$lib/paged/paginate';
+	import { loadDocument } from '$lib/documents/store';
+	import { DATA } from '$lib/data-url';
 	import './page.css';
 
 	// a short A4 report from one markdown file: the frontmatter holds the company identity
@@ -137,9 +139,8 @@
 		// ?file= picks another markdown file in .data/ (the page is prerendered, so read it here)
 		file = new URLSearchParams(location.search).get('file')?.replace(/^\/+/, '') || 'report.md';
 		try {
-			const response = await fetch(`/data/${file}`);
-			if (!response.ok) throw new Error(`HTTP Error! Status: ${response.status}`);
-			const { meta, body } = splitFrontmatter(await response.text());
+			// an uploaded / saved report shown instead (toolbar) wins over the file
+			const { meta, body } = splitFrontmatter(await loadDocument('report', file));
 			report = meta as Report;
 			html = takeTitle(withDataPaths(renderMarkdown(body)));
 		} catch (error) {
@@ -223,11 +224,11 @@
 
 	// paths in the markdown and frontmatter are relative to .data/ (served at /data/)
 	function dataUrl(path: string): string {
-		return /^(https?:|data:|\/)/.test(path) ? path : `/data/${path}`;
+		return /^(https?:|data:|\/)/.test(path) ? path : `${DATA}/${path}`;
 	}
 
 	function withDataPaths(markup: string): string {
-		return markup.replace(/(<img[^>]*?\ssrc=")(?!https?:|data:|\/)/g, '$1/data/');
+		return markup.replace(/(<img[^>]*?\ssrc=")(?!https?:|data:|\/)/g, `$1${DATA}/`);
 	}
 
 	// without a title in the frontmatter, a leading # heading is the title, the paragraph

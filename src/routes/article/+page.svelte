@@ -5,6 +5,8 @@
 	import { formatDate } from '$lib/paged/format';
 	import { parseChart, renderChart } from '$lib/paged/chart';
 	import { pageLanguage } from '$lib/stores/language';
+	import { loadDocument } from '$lib/documents/store';
+	import { DATA } from '$lib/data-url';
 	import '$lib/paged/cmu-serif.css';
 	import './page.css';
 
@@ -75,9 +77,8 @@
 		// ?file= picks another markdown file in .data/ (the page is prerendered, so read it here)
 		file = new URLSearchParams(location.search).get('file')?.replace(/^\/+/, '') || 'article.md';
 		try {
-			const response = await fetch(`/data/${file}`);
-			if (!response.ok) throw new Error(`HTTP Error! Status: ${response.status}`);
-			const { meta: frontmatter, body } = splitFrontmatter(await response.text());
+			// an uploaded / saved article shown instead (toolbar) wins over the file
+			const { meta: frontmatter, body } = splitFrontmatter(await loadDocument('article', file));
 			meta = frontmatter as ArticleMeta;
 			abstractHtml = dataPaths(renderMarkdown(String(meta.abstract ?? '')));
 			bodyHtml = dataPaths(numberEquations(renderMarkdown(body)));
@@ -138,7 +139,7 @@
 
 	// relative image paths point into .data/
 	function dataPaths(html: string): string {
-		return html.replace(/(<img[^>]*?\ssrc=")(?!https?:|data:|\/)/g, '$1/data/');
+		return html.replace(/(<img[^>]*?\ssrc=")(?!https?:|data:|\/)/g, `$1${DATA}/`);
 	}
 
 	// turns plain markdown output into article parts: numbered sections, figures from images

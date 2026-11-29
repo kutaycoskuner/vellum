@@ -1,24 +1,32 @@
 <!-- index: what each document page is, and where its content comes from -->
+<script lang="ts">
+	import { base } from '$app/paths'; // the site's sub-path in a static build, e.g. /vellum
+</script>
+
 <main class="index">
 	<h1>vellum</h1>
-	<p class="lead">Print-ready A4 documents from plain JSON and markdown files.</p>
+	<p class="lead">Print-ready documents and slides from plain JSON and markdown files.</p>
 
 	<ul>
 		<li>
-			<a href="/letter">letter</a>
+			<a href="{base}/letter">letter</a>
 			<span>single-page formal letter · <code>.data/letter.json</code></span>
 		</li>
 		<li>
-			<a href="/homework">homework</a>
+			<a href="{base}/homework">homework</a>
 			<span>assignment sheet with TeX math, over as many pages as needed · <code>.data/homework.md</code></span>
 		</li>
 		<li>
-			<a href="/report">report</a>
+			<a href="{base}/report">report</a>
 			<span>company report with order sheet, contents and numbered sections · <code>.data/report.md</code></span>
 		</li>
 		<li>
-			<a href="/article">article</a>
+			<a href="{base}/article">article</a>
 			<span>scientific article in two columns: authors, abstract, figures, charts, tables, references · <code>.data/article.md</code></span>
+		</li>
+		<li>
+			<a href="{base}/presentation">presentation</a>
+			<span>slides with cover, contents, section dividers and references, any aspect ratio and colours · <code>.data/presentation.md</code></span>
 		</li>
 	</ul>
 

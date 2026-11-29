@@ -1,0 +1,677 @@
+/* body margin and background are set in src/app.html */
+
+/* fonts, colours and slide size come from the frontmatter as variables on .sl-doc
+   (--w, --h, --font, --bg, --text, --muted, --faint, --accent, --band, --band-text);
+   the print sheet size is set by a <style> in the head, see +page.svelte */
+
+/* ----------------------------------------------------------------- */
+/* 1. TOKENS */
+/* ----------------------------------------------------------------- */
+
+.sl-doc {
+    --pad-x: 16mm;
+    --pad-top: 13mm;
+    --pad-bottom: 15mm;
+    --side: 26mm; /* side band: title style "side" and references */
+    --rule: 0.3mm solid var(--faint);
+}
+
+/* ----------------------------------------------------------------- */
+/* 2. PRINT: each .sl-slide is exactly one sheet */
+/* ----------------------------------------------------------------- */
+
+@media print {
+    .sl-pages {
+        gap: 0 !important;
+        padding: 0 !important;
+        zoom: 1 !important;
+    }
+
+    .sl-slide {
+        margin: 0 !important;
+        box-shadow: none !important;
+        outline: none !important;
+        break-after: page;
+    }
+
+    .sl-slide:last-child {
+        break-after: auto; /* no blank sheet at the end */
+    }
+
+    .sl-notice {
+        display: none !important;
+    }
+}
+
+/* ----------------------------------------------------------------- */
+/* 3. SCREEN: slides stacked with a gap, shrunk to the window */
+/* ----------------------------------------------------------------- */
+
+.sl-pages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 0 60px;
+}
+
+.sl-slide {
+    position: relative; /* anchors logo, footer and side band */
+    display: flex;
+    flex-direction: column;
+    width: var(--w);
+    height: var(--h);
+    padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+    box-sizing: border-box;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14pt;
+    font-weight: 350;
+    line-height: 1.45;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+
+/* content that doesn't fit (screen only, counted in the notice) */
+.sl-slide[data-overflow] {
+    outline: 3px solid #d0221c;
+    outline-offset: -3px;
+}
+
+.sl-status {
+    color: #fdfdfd;
+    text-align: center;
+}
+
+.sl-notice {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    padding: 2mm 16mm;
+    background: #ffe3e3;
+    color: #b00020;
+    font-family: SFMono-Regular, Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    font-size: 8pt;
+    text-align: center;
+}
+
+/* ----------------------------------------------------------------- */
+/* 4. FRAME: logo, title area, body, footer */
+/* ----------------------------------------------------------------- */
+
+.sl-logo {
+    position: absolute;
+    top: 7mm;
+    right: var(--pad-x);
+    height: 13mm;
+    width: auto;
+}
+
+/* the slide's content area, centred top to bottom like the samples; scrolls never, flags overflow */
+.sl-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.sl-footer {
+    position: absolute;
+    right: var(--pad-x);
+    bottom: 6mm;
+    display: flex;
+    gap: 0.8em;
+    color: var(--muted);
+    font-size: 9.5pt;
+    font-weight: 350;
+    white-space: nowrap;
+}
+
+.sl-sep {
+    color: var(--faint);
+}
+
+/* --- title area, four styles (titleStyle) --- */
+.sl-title {
+    flex: none;
+    margin-bottom: 6mm;
+}
+
+.sl-title h2 {
+    margin: 0;
+    font-size: 22pt;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.sl-title p {
+    margin: 1.5mm 0 0;
+    color: var(--muted);
+    font-size: 11pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* line: thin rule under the title, at least 40% of the slide wide */
+[data-titles='line'] .sl-title {
+    align-self: flex-start;
+    min-width: 40%;
+    padding-bottom: 2.5mm;
+    border-bottom: var(--rule);
+}
+
+/* band: a fading band from the left edge, title in capitals */
+[data-titles='band'] .sl-title {
+    align-self: flex-start;
+    margin-left: calc(-1 * var(--pad-x));
+    padding: 3mm 28mm 3mm var(--pad-x);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--muted) 40%, transparent) 55%, transparent);
+}
+
+[data-titles='band'] .sl-title h2 {
+    padding-bottom: 1.5mm;
+    border-bottom: 0.5mm solid color-mix(in srgb, var(--text) 70%, transparent);
+    font-size: 20pt;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* side: dark band at the left edge, title written upwards (also the references slides) */
+.sl-side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--side);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: var(--pad-bottom);
+    box-sizing: border-box;
+    background: var(--band);
+    color: var(--band-text);
+}
+
+.sl-side span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    max-height: calc(var(--h) - 2 * var(--pad-top));
+    overflow: hidden;
+    font-size: 26pt;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.sl-slide:has(> .sl-side) {
+    padding-left: calc(var(--side) + var(--pad-x));
+}
+
+/* ----------------------------------------------------------------- */
+/* 5. CONTENT: markdown inside a slide */
+/* ----------------------------------------------------------------- */
+
+.sl-body > :first-child {
+    margin-top: 0;
+}
+
+.sl-body > :last-child {
+    margin-bottom: 0;
+}
+
+.sl-body p {
+    margin: 0 0 0.7em;
+}
+
+.sl-body h3 {
+    margin: 0 0 0.6em;
+    font-size: 17pt;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.sl-body h4 {
+    margin: 0 0 0.4em;
+    color: var(--muted);
+    font-size: 12pt;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.sl-body ul,
+.sl-body ol {
+    margin: 0 0 0.7em;
+    padding-left: 1.3em;
+}
+
+.sl-body li + li {
+    margin-top: 0.25em;
+}
+
+.sl-body strong {
+    font-weight: 600;
+}
+
+/* ==highlight== isn't markdown: <mark>...</mark> colours a phrase like the samples' red */
+.sl-body mark {
+    background: none;
+    color: var(--accent);
+}
+
+.sl-body a {
+    color: inherit;
+}
+
+/* a quote: lighter and larger, its source as the next paragraph */
+.sl-body blockquote {
+    margin: 0 0 0.7em;
+    padding-left: 6mm;
+    border-left: 0.5mm solid var(--faint);
+    font-size: 16pt;
+    font-weight: 300;
+}
+
+.sl-body code {
+    font-family: 'JetBrains Mono Variable', Consolas, 'Liberation Mono', monospace;
+    font-size: 0.85em;
+}
+
+.sl-body pre {
+    margin: 0 0 0.7em;
+    padding: 3mm 4mm;
+    border-left: 0.5mm solid var(--faint);
+    font-size: 10.5pt;
+    line-height: 1.4;
+    white-space: pre-wrap;
+}
+
+.sl-body pre code {
+    font-size: inherit;
+}
+
+.sl-body table {
+    align-self: flex-start; /* as wide as its content, not the slide */
+    margin: 0 0 0.7em;
+    border-collapse: collapse;
+    border-top: 0.4mm solid var(--text);
+    border-bottom: 0.4mm solid var(--text);
+    font-size: 12pt;
+}
+
+.sl-body thead th {
+    border-bottom: var(--rule);
+    font-weight: 500;
+}
+
+.sl-body th,
+.sl-body td {
+    padding: 1.2mm 0 1.2mm 8mm;
+    vertical-align: top;
+}
+
+.sl-body th:first-child,
+.sl-body td:first-child {
+    padding-left: 0;
+}
+
+/* markdown's ":--" / "--:" alignment arrives as align="..." */
+.sl-body th:not([align]),
+.sl-body td:not([align]) {
+    text-align: left;
+}
+
+.sl-body img {
+    max-width: 100%;
+}
+
+.sl-body mjx-container[display='true'] {
+    margin: 0.5em 0 !important;
+}
+
+/* --- columns: "---" lines in a slide --- */
+.sl-columns {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 14mm;
+    align-items: start;
+}
+
+.sl-column {
+    position: relative; /* anchors the arrow of {.arrows} */
+}
+
+/* paragraphs justified like the samples; lists stay ragged, short lines would gape */
+.sl-column p {
+    text-align: justify;
+    hyphens: auto;
+}
+
+.sl-column h3 {
+    padding-bottom: 4mm;
+    margin-bottom: 5mm;
+    border-bottom: var(--rule);
+    text-align: center;
+}
+
+/* --- images: a paragraph of images is a row, as tall as the slide allows --- */
+.sl-gallery {
+    display: flex;
+    gap: 4mm;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0 0 0.7em;
+}
+
+.sl-gallery figure {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+}
+
+.sl-gallery img {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    object-fit: contain;
+}
+
+.sl-gallery figcaption {
+    margin-top: 1.5mm;
+    color: var(--muted);
+    font-size: 9pt;
+    line-height: 1.3;
+    text-align: right;
+}
+
+/* ----------------------------------------------------------------- */
+/* 6. SLIDE CLASSES: "## Title {.class}" */
+/* ----------------------------------------------------------------- */
+
+/* everything centred */
+.sl-content.center .sl-body {
+    align-items: center;
+    text-align: center;
+}
+
+/* content from the top instead of centred */
+.sl-content.top .sl-body {
+    justify-content: flex-start;
+}
+
+/* images edge to edge, no title area; captions stay under the images */
+.sl-content.full {
+    padding: 0;
+}
+
+.sl-content.full .sl-title,
+.sl-content.full .sl-side {
+    display: none;
+}
+
+.sl-content.full .sl-body {
+    justify-content: stretch;
+    padding-bottom: 14mm; /* room for captions and the footer */
+}
+
+.sl-content.full .sl-gallery {
+    gap: 0;
+    margin: 0;
+}
+
+.sl-content.full .sl-gallery img {
+    object-fit: cover;
+}
+
+.sl-content.full .sl-gallery figcaption {
+    padding: 0 2mm;
+}
+
+/* text and background swapped for one slide */
+.sl-content.invert {
+    background: var(--text);
+    color: var(--bg);
+}
+
+/* chevrons between the columns: step 1 > step 2 > step 3 */
+.sl-content.arrows .sl-columns {
+    gap: 24mm;
+}
+
+.sl-content.arrows .sl-column + .sl-column::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -12mm;
+    width: 7mm;
+    height: 7mm;
+    border-top: 0.6mm solid var(--muted);
+    border-right: 0.6mm solid var(--muted);
+    transform: translate(-75%, -50%) rotate(45deg);
+}
+
+/* ----------------------------------------------------------------- */
+/* 7. COVER */
+/* ----------------------------------------------------------------- */
+
+/* .sl-cover is the slide itself (sl-<kind>), this is the block on it */
+.sl-cover-block {
+    align-self: center;
+    margin: auto 0;
+    width: min(72%, 260mm);
+}
+
+.sl-cover-header {
+    margin-bottom: 4mm;
+    color: var(--muted);
+    font-size: 15pt;
+    letter-spacing: 0.04em;
+    line-height: 1.55;
+    text-transform: uppercase;
+}
+
+.sl-cover-main {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+}
+
+/* event and date: right-aligned against the rule, at its bottom */
+.sl-cover-event {
+    align-self: end;
+    padding: 0 5mm 2mm 0;
+    color: var(--muted);
+    font-size: 14pt;
+    text-align: right;
+}
+
+.sl-cover-title {
+    padding: 6mm 0 6mm 5mm;
+    border-left: var(--rule);
+}
+
+.sl-cover-title h1 {
+    margin: 0;
+    font-size: 26pt;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.sl-cover-subtitle {
+    margin: 2mm 0 0;
+    color: var(--muted);
+    font-size: 16pt;
+}
+
+.sl-cover-byline {
+    margin-top: 6mm;
+    color: var(--muted);
+    font-size: 14pt;
+    line-height: 1.5;
+    text-align: right;
+}
+
+/* ----------------------------------------------------------------- */
+/* 8. CONTENTS: section names left, their slide titles right */
+/* ----------------------------------------------------------------- */
+
+.sl-toc {
+    align-self: flex-end;
+    width: 62%;
+}
+
+.sl-toc-group {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    gap: 0 10%;
+    align-items: end;
+    padding: 3mm 0 1.5mm;
+    border-bottom: var(--rule);
+}
+
+.sl-toc-name {
+    font-size: 17pt;
+    font-weight: 400;
+    text-align: right;
+}
+
+.sl-toc ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 12.5pt;
+    font-weight: 300;
+    line-height: 1.45;
+}
+
+.sl-toc li:first-child {
+    color: var(--text);
+    font-weight: 400;
+}
+
+/* ----------------------------------------------------------------- */
+/* 9. SECTION DIVIDER: all sections, the current one dark; its slides on a line */
+/* ----------------------------------------------------------------- */
+
+.sl-tracker {
+    display: flex;
+    justify-content: space-between;
+    gap: 6mm;
+    padding: 0 4%;
+    color: var(--faint);
+    font-size: 19pt;
+    font-weight: 350;
+}
+
+.sl-tracker .current {
+    color: var(--text);
+}
+
+.sl-body .sl-timeline {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 52mm);
+    justify-content: center;
+    margin: 18mm 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text);
+    font-size: 12pt;
+    line-height: 1.3;
+}
+
+.sl-body .sl-timeline li {
+    position: relative;
+    margin: 0;
+    padding: 9mm 3mm 0;
+    text-align: center;
+}
+
+/* a ring per slide, and a line back to the previous ring */
+.sl-timeline li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 3mm;
+    height: 3mm;
+    border: 0.35mm solid var(--muted);
+    border-radius: 50%;
+    background: var(--bg);
+    transform: translateX(-50%);
+    box-sizing: border-box;
+    z-index: 1;
+}
+
+.sl-timeline li + li::after {
+    content: '';
+    position: absolute;
+    top: 1.5mm;
+    right: 50%;
+    width: 100%;
+    border-top: 0.35mm solid var(--muted);
+}
+
+/* ----------------------------------------------------------------- */
+/* 10. REFERENCES: side band, two columns per slide */
+/* ----------------------------------------------------------------- */
+
+.sl-references .sl-body {
+    justify-content: stretch;
+}
+
+.sl-refs-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12mm;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.sl-body .sl-refs {
+    margin: 0;
+    font-size: 10.5pt;
+    line-height: 1.35;
+}
+
+/* the measuring list: item positions are read from it */
+.sl-refs-measure {
+    position: relative;
+}
+
+/* unordered: hanging indent, no bullets, like a bibliography */
+ul.sl-refs {
+    padding: 0;
+    list-style: none;
+}
+
+ul.sl-refs li {
+    padding-left: 1.5em;
+    text-indent: -1.5em;
+}
+
+ol.sl-refs {
+    padding-left: 2.2em;
+}
+
+ol.sl-refs li::marker {
+    content: '[' counter(list-item) ']  ';
+}
+
+.sl-body .sl-refs li {
+    margin: 0 0 0.75em;
+    overflow-wrap: anywhere; /* long URLs */
+}
+
+.sl-refs a {
+    color: inherit;
+    text-decoration: none;
+}

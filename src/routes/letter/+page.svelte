@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
+	import { loadDocument } from '$lib/documents/store';
+	import { DATA } from '$lib/data-url';
 	import './page.css';
 
 	// shape of /data/letter.json (one letter = one language, so plain strings)
@@ -52,13 +54,8 @@
 
 	onMount(async () => {
 		try {
-			const response = await fetch('/data/letter.json');
-
-			if (!response.ok) {
-				throw new Error(`HTTP Error! Status: ${response.status}`);
-			}
-
-			letter = await response.json();
+			// .data/letter.json, or an uploaded / saved letter shown instead (toolbar)
+			letter = JSON.parse(await loadDocument('letter', 'letter.json'));
 		} catch (error) {
 			console.error('Failed to load letter data:', error);
 		} finally {
@@ -154,7 +151,7 @@
 					{#if letter.signatureImage?.trim() && signatureLoads}
 						<div class="letter-sign-slot">
 							<img
-								src={`/data/${letter.signatureImage}`}
+								src={`${DATA}/${letter.signatureImage}`}
 								alt=""
 								on:error={() => (signatureLoads = false)}
 							/>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+	<rect width="600" height="800" fill="#d8d2c4" />
+	<g fill="none" stroke="#7a6a58" stroke-width="10">
+		<path d="M300 720 C 120 640, 120 480, 300 420 S 480 220, 300 120" />
+		<path d="M160 720 L 300 120 L 440 720" />
+		<line x1="200" y1="560" x2="400" y2="560" />
+		<line x1="235" y1="400" x2="365" y2="400" />
+		<line x1="265" y1="260" x2="335" y2="260" />
+	</g>
+	<rect y="720" width="600" height="80" fill="#a89a86" />
+</svg>

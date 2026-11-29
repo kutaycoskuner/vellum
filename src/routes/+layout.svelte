@@ -1,10 +1,15 @@
 <script lang="ts">
-	import type { Component } from 'svelte';
+	import { onMount, type Component } from 'svelte';
+	import { isPreview } from '$lib/documents/store';
 	import BasicNavigation from '$lib/components/BasicNavigation.svelte';
 	import BottomBar from '$lib/components/BottomBar.svelte';
 	import PageTools from '$lib/components/PageTools.svelte';
 
 	let { children } = $props();
+
+	// pages are prerendered, so ?draft (the editor's preview frame) is only known in the browser
+	let preview = $state(false);
+	onMount(() => (preview = isPreview()));
 
 	// local-only components on every page, e.g. a language switcher, from src/lib/-private/global/
 	// (gitignored); none in a fresh clone
@@ -18,13 +23,16 @@
 	<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg-full.js"></script>
 </svelte:head>
 
-<BasicNavigation />
-<PageTools />
-<BottomBar />
+<!-- the editor's preview frame shows the page alone -->
+{#if !preview}
+	<BasicNavigation />
+	<PageTools />
+	<BottomBar />
 
-{#each localGlobals as LocalGlobal, i (i)}
-	<LocalGlobal />
-{/each}
+	{#each localGlobals as LocalGlobal, i (i)}
+		<LocalGlobal />
+	{/each}
+{/if}
 
 {@render children()}
 

@@ -3,6 +3,7 @@
 	import { renderMarkdown, splitFrontmatter, typesetMath } from '$lib/paged/markdown';
 	import { paginate } from '$lib/paged/paginate';
 	import { formatDate } from '$lib/paged/format';
+	import { loadDocument } from '$lib/documents/store';
 	import { pageLanguage } from '$lib/stores/language';
 	import '$lib/paged/cmu-serif.css';
 	import '@fontsource-variable/source-sans-3/wght-italic.css'; // due date line
@@ -54,13 +55,8 @@
 
 	onMount(async () => {
 		try {
-			const response = await fetch('/data/homework.md');
-
-			if (!response.ok) {
-				throw new Error(`HTTP Error! Status: ${response.status}`);
-			}
-
-			homework = parseHomework(await response.text());
+			// .data/homework.md, or an uploaded / saved one shown instead (toolbar)
+			homework = parseHomework(await loadDocument('homework', 'homework.md'));
 		} catch (error) {
 			console.error('Failed to load homework data:', error);
 		} finally {

@@ -71,6 +71,13 @@ export default defineConfig({
 		sveltekit(),
 		devtoolsJson()
 	],
+	server: {
+		watch: {
+			// symlinked folders for the agent, not source: the watcher follows symlinks, and the
+			// linked repos link to each other (imge -> archrium-uo -> imge ...), so it never finishes
+			ignored: ['**/.linked_projects/**', '**/_documentation/**', '**/.agents/**', '**/.claude/**']
+		}
+	},
 	test: {
 		expect: { requireAssertions: true },
 		projects: [
