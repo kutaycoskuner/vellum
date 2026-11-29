@@ -1,0 +1,53 @@
+# the static site on GitHub Pages, on every push to the deploy branch (main is for work in
+# progress; publishing is bringing deploy up to main: git push origin main:deploy):
+# - scripts/build_static.py builds it from a clean checkout (nothing gitignored exists here, so
+#   .data/ and the (-private) pages can't reach it) with data.example/ as /data, and checks it
+# - the result is published at https://<user>.github.io/<repo>/ (base path = the repo's name)
+# turn on once: repo Settings -> Pages -> Source: GitHub Actions, and Settings -> Environments ->
+# github-pages -> Deployment branches: allow "deploy" (by default only main may deploy)
+name: deploy
+
+on:
+  push:
+    branches: [deploy]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# one deploy at a time; a newer push waits instead of cancelling a deploy halfway
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4 # version from "packageManager" in package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pnpm install --frozen-lockfile
+      - name: build and check the static site
+        run: python scripts/build_static.py --run --yes --base "/${{ github.event.repository.name }}"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
