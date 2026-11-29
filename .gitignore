@@ -38,8 +38,9 @@ node_modules
 /.svelte-kit
 /build
 /.build-stage/
-# the built site (scripts/build_static.py); committed on the deploy branch only, with git add -f
-/docs/
+# the deploy branch, checked out here as a second working folder (git worktree): only the
+# built site, .deploy/docs, written there by scripts/build_static.py
+/.deploy/
 
 # OS
 .DS_Store

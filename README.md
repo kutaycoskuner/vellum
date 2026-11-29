@@ -8,7 +8,7 @@
 <p align="center">
     <img alt="SvelteKit 2" src="https://img.shields.io/badge/SvelteKit-2-orange?logo=svelte&logoColor=white" />
     <img alt="Svelte 5" src="https://img.shields.io/badge/Svelte-5-orange?logo=svelte&logoColor=white" />
-    <img alt="Version" src="https://img.shields.io/badge/Version-0.27.3-blue" />
+    <img alt="Version" src="https://img.shields.io/badge/Version-0.27.4-blue" />
     <img alt="Project Start" src="https://img.shields.io/badge/project_start-26_Jun_2026-green" />
     <img alt="Last Update" src="https://img.shields.io/github/last-commit/kutaycoskuner/vellum" />
 </p>
@@ -78,7 +78,7 @@ Saved documents are plain text in the browser's `localStorage` (`vellum.<page>.s
 
 ## Static site
 
-`python scripts/build_static.py --run --base /vellum` builds the site into `docs/`, the folder GitHub Pages serves from a branch:
+`python scripts/build_static.py --run --base /vellum` builds the site into `.deploy/docs/`, the deploy branch's folder that GitHub Pages serves:
 
 - built from a clean copy of what git would publish (tracked files plus untracked ones that aren't ignored), so `.data/`, the `(-private)` pages and everything else gitignored stay out
 - `data.example/` is copied in as `/data`: every page shows its example, and visitors open or edit their own documents with the toolbar (upload, edit, saved in their browser)
@@ -86,19 +86,29 @@ Saved documents are plain text in the browser's `localStorage` (`vellum.<page>.s
 - `--base /vellum` for a site under a sub-path, e.g. GitHub Pages at `https://<user>.github.io/vellum/`; without it, for a domain's root
 - `--dry-run` lists what would be published; it also names files not committed yet, which are published too
 - adds `.nojekyll`, so GitHub Pages serves the `_app/` folder
-- preview a build made without `--base`: `python -m http.server 8080 -d docs`, then http://localhost:8080
+- preview a build made without `--base`: `python -m http.server 8080 -d .deploy/docs`, then http://localhost:8080
 - needs `@sveltejs/adapter-static` (`pnpm add -D @sveltejs/adapter-static`)
 
-Publishing on GitHub Pages (Settings → Pages → Deploy from a branch: `deploy`, folder `/docs`). `docs/` is gitignored on `main`, so the site is only ever committed on `deploy`:
+### Publishing on GitHub Pages
+
+`deploy` is an orphan branch holding only `docs/`, the built site; GitHub Pages serves it (Settings → Pages → Deploy from a branch: `deploy`, folder `/docs`). It is checked out in `.deploy/`, a second working folder of this repo (gitignored on `main`), so you never switch branches:
 
 ```bash
-git switch deploy
-git merge main                                        # the deploy branch follows main
-python scripts/build_static.py --run --yes --base /vellum
-git add -f docs                                       # -f: docs/ is gitignored
+python scripts/build_static.py --run --yes --base /vellum   # on main, writes .deploy/docs
+cd .deploy
+git add docs
 git commit -m "site <version>"
 git push
-git switch main
+cd ..
+```
+
+Setting `.deploy/` up once (git 2.37+):
+
+```bash
+git worktree add --detach .deploy       # a second working folder, at main for now
+cd .deploy
+git switch --orphan deploy              # a new branch without history or files
+cd ..
 ```
 
 ------------------------------------------------------------------------------------------
@@ -175,7 +185,7 @@ vellum/
 ├── .data/                 # your own documents, gitignored (made by `pnpm data`)
 ├── data.example/          # committed examples, shown wherever .data/ has no file
 ├── display/               # README screenshots, named <date>-<name>
-├── docs/                  # the built site (scripts/build_static.py), gitignored; committed on the deploy branch only
+├── .deploy/               # the deploy branch (only the built site, docs/), as a git worktree; gitignored
 ├── guide/                 # article.md: the article format; images/: old README artwork
 ├── scripts/sync_data.py   # creates .data/ and keeps its keys in step with the examples
 ├── scripts/build_static.py # static site from the public files, examples as /data, checked

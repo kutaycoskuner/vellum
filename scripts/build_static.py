@@ -13,7 +13,8 @@ untracked-but-not-ignored), so everything gitignored stays out without a list to
 .data/, the (-private) routes, src/lib/-private/, _documentation, .input ... data.example/ is
 copied in as /data, so every page shows its example and visitors upload or edit their own
 documents in the browser. The result is checked before it counts as done:
-- index.html and data/ are there, plus .nojekyll (GitHub Pages hides folders starting with _)
+- index.html and data/ are there, plus .nojekyll (GitHub Pages hides folders starting with _);
+  LICENSE goes next to the site, at the deploy branch's root
 - no page of a local-only route was built
 - no email address or phone number from your .data/ files appears anywhere in it
 
@@ -23,7 +24,7 @@ production build has no /data at all (the dev server serves it), so every page w
 Requires: Python 3.10+ (standard library only), git, Node.js with this repo's node_modules,
 and @sveltejs/adapter-static installed (pnpm add -D @sveltejs/adapter-static).
 
-Inputs -> outputs: the repo's public files + data.example/ -> docs/ (or --out); a staging
+Inputs -> outputs: the repo's public files + data.example/ -> .deploy/docs/ (or --out); a staging
 copy in .build-stage/ while it runs, removed afterwards (kept with --keep-stage).
 
 Run: python scripts/build_static.py --help
@@ -47,9 +48,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-# docs/: GitHub Pages serves a branch's root or its /docs folder; the site goes there on the
-# deploy branch (gitignored on main)
-DEFAULTS = {"out": "docs", "base": ""}
+# .deploy/ is the deploy branch (an orphan holding only the site) checked out as a worktree;
+# GitHub Pages serves its /docs folder
+DEFAULTS = {"out": ".deploy/docs", "base": ""}
+BRANCH_FILES = ["LICENSE"]  # copied to the deploy branch's root, next to docs/
 STAGE = ROOT / ".build-stage"
 STAGE_MARK = ".vellum-build-stage"  # only a folder carrying this file is ever deleted
 EXAMPLES = "data.example"
@@ -62,8 +64,7 @@ PHONE = re.compile(r"\+\d[\d ()/-]{7,}\d")
 TEXT_SUFFIXES = {".html", ".js", ".css", ".json", ".md", ".txt", ".svg", ".xml"}
 
 # public in the repo, but not on the site yet: unfinished pages and their examples
-# also docs/: an earlier built site, committed on the deploy branch, is never built into the next
-NOT_PUBLISHED = re.compile(r"^(docs/|src/routes/presentation/|guide/presentation\.md$|data\.example/presentation\.md$|data\.example/images/slide-image-)")
+NOT_PUBLISHED = re.compile(r"^(src/routes/presentation/|guide/presentation\.md$|data\.example/presentation\.md$|data\.example/images/slide-image-)")
 
 
 # -----------------------------------------------------------------------------------------
@@ -76,10 +77,10 @@ def build_parser() -> argparse.ArgumentParser:
         description="Build vellum as a static site from its public files, with data.example/ as /data.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""examples:
-  python scripts/build_static.py --run --base /vellum    GitHub Pages: https://<user>.github.io/vellum/ -> docs/
-  python scripts/build_static.py --run                   site at a domain's root -> docs/
+  python scripts/build_static.py --run --base /vellum    GitHub Pages: https://<user>.github.io/vellum/ -> .deploy/docs/
+  python scripts/build_static.py --run                   site at a domain's root -> .deploy/docs/
   python scripts/build_static.py --run --dry-run         list what would be published, build nothing
-  python -m http.server 8080 -d docs                     preview a build made without --base
+  python -m http.server 8080 -d .deploy/docs             preview a build made without --base
 
 see README.md, section "Static site".""",
     )
@@ -173,6 +174,10 @@ def main(argv: list[str]) -> int:
         shutil.rmtree(out)
     shutil.move(str(STAGE / "build"), str(out))
     (out / ".nojekyll").touch()  # GitHub Pages would otherwise hide the _app/ folder
+    # the deploy branch (out's folder, e.g. .deploy/) carries the license next to the site
+    if out.parent != ROOT:
+        for name in BRANCH_FILES:
+            shutil.copy2(ROOT / name, out.parent / name)
     if not args.keep_stage:
         shutil.rmtree(STAGE)
 
