@@ -24,10 +24,6 @@
 			<a href="{base}/article">article</a>
 			<span>scientific article in two columns: authors, abstract, figures, charts, tables, references · <code>.data/article.md</code></span>
 		</li>
-		<li>
-			<a href="{base}/presentation">presentation</a>
-			<span>slides with cover, contents, section dividers and references, any aspect ratio and colours · <code>.data/presentation.md</code></span>
-		</li>
 	</ul>
 
 	<p class="note">Without a <code>.data/</code> folder the pages show the examples from <code>data.example/</code>.</p>

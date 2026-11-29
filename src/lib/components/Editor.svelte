@@ -19,10 +19,13 @@
 	const SETTLE_STEP = 100; // ms between height checks of a loading preview
 	const SETTLE_MAX = 60; // checks, at most 6 s
 
-	let text = $state(doc.text);
+	// the text field turns Windows line ends (\r\n) into \n; its coloured copy must get the same
+	// text, or every \r breaks a line a second time and the two drift apart
+	const original = doc.text.replace(/\r\n?/g, '\n');
+	let text = $state(original);
 	// a trailing newline keeps the coloured copy as tall as the text field
 	let html = $derived(highlight(text) + '\n');
-	let changed = $derived(text !== doc.text);
+	let changed = $derived(text !== original);
 	let status = $state('');
 	let frames: HTMLIFrameElement[] = $state([]);
 	let front = $state(0); // the visible frame; the other one loads the next version
@@ -123,7 +126,7 @@
 
 	function done() {
 		leaving = true;
-		finishEditing(text, true); // a changed text reloads the page with it
+		finishEditing(text, changed); // a changed text reloads the page with it
 		if (!changed) onclose();
 	}
 

@@ -59,6 +59,9 @@ EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
 PHONE = re.compile(r"\+\d[\d ()/-]{7,}\d")
 TEXT_SUFFIXES = {".html", ".js", ".css", ".json", ".md", ".txt", ".svg", ".xml"}
 
+# public in the repo, but not on the site yet: unfinished pages and their examples
+NOT_PUBLISHED = re.compile(r"^(src/routes/presentation/|docs/presentation\.md$|data\.example/presentation\.md$|data\.example/images/slide-image-)")
+
 
 # -----------------------------------------------------------------------------------------
 #   cli
@@ -122,7 +125,10 @@ def main(argv: list[str]) -> int:
         for f in leaked:
             print(f"  {f}")
         return 1
-    examples = sorted(p for p in (ROOT / EXAMPLES).rglob("*") if p.is_file() and p.name != ".gitkeep")
+    examples = sorted(
+        p for p in (ROOT / EXAMPLES).rglob("*")
+        if p.is_file() and p.name != ".gitkeep" and not NOT_PUBLISHED.match(p.relative_to(ROOT).as_posix())
+    )
     print(f"{len(files)} public file(s) from git, {len(examples)} example file(s) as /data, base path '{base or '/'}'")
     if untracked:
         print(f"{len(untracked)} of them are not committed yet and will be published too:")
@@ -217,8 +223,8 @@ def public_files() -> tuple[list[str], list[str]]:
 
     tracked = git("ls-files", "--cached")
     untracked = git("ls-files", "--others", "--exclude-standard")
-    files = sorted({p for p in tracked + untracked if (ROOT / p).is_file()})
-    return files, sorted(p for p in untracked if (ROOT / p).is_file())
+    keep = lambda p: (ROOT / p).is_file() and not NOT_PUBLISHED.match(p)
+    return sorted({p for p in tracked + untracked if keep(p)}), sorted(p for p in untracked if keep(p))
 
 
 def reset_stage() -> None:

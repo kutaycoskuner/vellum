@@ -1,15 +1,20 @@
 <h1 align="center">vellum</h1>
 
 <p align="center">
-    Print-ready documents and slides from plain JSON and markdown files.<br>
+    Print-ready documents from plain JSON and markdown files.<br>
     Write the content, open the page, print to PDF.
 </p>
 
 <p align="center">
-    <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/images/vellum-dark.png">
-        <img alt="vellum: a folded paper plane" src="docs/images/vellum-light.png" width="240">
-    </picture>
+    <img alt="SvelteKit 2" src="https://img.shields.io/badge/SvelteKit-2-orange?logo=svelte&logoColor=white" />
+    <img alt="Svelte 5" src="https://img.shields.io/badge/Svelte-5-orange?logo=svelte&logoColor=white" />
+    <img alt="Version" src="https://img.shields.io/badge/Version-0.27.2-blue" />
+    <img alt="Project Start" src="https://img.shields.io/badge/project_start-26_Jun_2026-green" />
+    <img alt="Last Update" src="https://img.shields.io/github/last-commit/kutaycoskuner/vellum" />
+</p>
+
+<p align="center">
+    <img alt="vellum in edit mode: homework markdown with syntax colours on the left, the rendered A4 sheet on the right" src="display/20261129-vellum_editor.png" width="900">
 </p>
 
 ------------------------------------------------------------------------------------------
@@ -22,9 +27,8 @@
 | `/homework` | assignment sheet with TeX math, as many pages as needed | `.data/homework.md` |
 | `/report` | company report: order sheet, contents, numbered sections, company footer | `.data/report.md` |
 | `/article` | scientific article in two columns: authors, abstract, figures, charts, tables, references | `.data/article.md` |
-| `/presentation` | slides: cover, contents, section dividers, references; any aspect ratio, colour theme and title style | `.data/presentation.md` |
 
-Every page is laid out as real sheets on screen (A4, or the slide size for `/presentation`), so what you see is what prints.
+Every page is laid out as real A4 sheets on screen, so what you see is what prints.
 
 ------------------------------------------------------------------------------------------
 
@@ -36,7 +40,7 @@ Every page is laid out as real sheets on screen (A4, or the slide size for `/pre
 
 ```bash
 pnpm install
-pnpm dev            # http://localhost:5173 shows the five examples
+pnpm dev            # http://localhost:5173 shows the four examples
 pnpm data           # optional: creates .data/ from the examples, so you can write your own
 ```
 
@@ -140,24 +144,9 @@ A journal-style article: title block across page 1, then the text in two columns
 
 ------------------------------------------------------------------------------------------
 
-## Presentation
-
-Slides from one markdown file, after the layout of academic defence talks. The full format is in [docs/presentation.md](docs/presentation.md).
-
-- frontmatter: the cover (`title`, `subtitle`, `header` lines, `event`, `date`, `author`, `byline` lines) and the settings
-    - `aspect`: `16:9`, `4:3`, `16:10`, `wide` (2.19:1) or any `w:h`; slides are 190.5 mm high, the width follows
-    - `theme` (`light`, `grey`, `sand`, `dark`) and single `colors`; `titleStyle` (`line`, `band`, `side`, `plain`); `font` (`sans`, `serif`, `mono`); `logo`
-- body: `#` sections, `##` slides (`## Title | subtitle`), `---` for columns, a paragraph of images for a row of captioned figures, `<mark>` for accent colour
-- made for you: cover, contents (sections with their slides), a divider per section, "Title | Slide n of N" in every footer, reference slides in two columns that continue as needed
-- slide classes: `{.full}` edge-to-edge images, `{.arrows}` steps between columns, `{.center}`, `{.top}`, `{.invert}`
-- try settings in the address without editing: `/presentation?aspect=wide&theme=sand&titles=band`
-- one slide per PDF page at the slide's size; slides that don't fit are outlined in red on screen
-
-------------------------------------------------------------------------------------------
-
 ## Markdown pages
 
-`/homework`, `/report` and `/article` share the same rendering (`/presentation` uses the same markdown and math, but lays out slides instead of pages):
+`/homework`, `/report` and `/article` share the same rendering:
 
 - TeX math with MathJax: inline `$ ... $`, display `$$ ... $$`; `\$` is a plain dollar sign
 - a line reading `\newpage` starts a new page
@@ -173,7 +162,8 @@ Slides from one markdown file, after the layout of academic defence talks. The f
 vellum/
 ├── .data/                 # your own documents, gitignored (made by `pnpm data`)
 ├── data.example/          # committed examples, shown wherever .data/ has no file
-├── docs/                  # article.md, presentation.md: the formats; images/: README artwork
+├── display/               # README screenshots, named <date>-<name>
+├── docs/                  # article.md: the article format; images/: old README artwork
 ├── scripts/sync_data.py   # creates .data/ and keeps its keys in step with the examples
 ├── scripts/build_static.py # static site from the public files, examples as /data, checked
 ├── src/
