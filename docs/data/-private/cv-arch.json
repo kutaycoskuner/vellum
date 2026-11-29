@@ -1,0 +1,250 @@
+{
+	"name": "Example Person",
+	"selfIdentification": {
+		"en": [
+			"Curriculum Vitae"
+		],
+		"de": [
+			"Lebenslauf"
+		],
+		"tr": [
+			"Özgeçmiş"
+		]
+	},
+	"contact": {
+		"title": {
+			"en": "Vitals",
+			"de": "Kontaktdaten",
+			"tr": "Bilgiler"
+		},
+		"location": {
+			"en": "Example City, Country",
+			"de": "Example City, Country",
+			"tr": "Example City, Country"
+		},
+		"phone": "+00 000 0000000",
+		"email": "person@example.com",
+		"website": "example.com"
+	},
+	"education": [
+		{
+			"timeline": "01.2020 - 12.2022",
+			"title": {
+				"en": "[University]",
+				"de": "[University]",
+				"tr": "[University]"
+			},
+			"department": {
+				"en": "[Department / degree]",
+				"de": "[Department / degree]",
+				"tr": "[Department / degree]"
+			},
+			"details": "https://example.com",
+			"place": {
+				"en": "[City, Country]",
+				"de": "[City, Country]",
+				"tr": "[City, Country]"
+			}
+		},
+		{
+			"timeline": "01.2020 - 12.2022",
+			"title": {
+				"en": "[University]",
+				"de": "[University]",
+				"tr": "[University]"
+			},
+			"department": {
+				"en": "[Department / degree]",
+				"de": "[Department / degree]",
+				"tr": "[Department / degree]"
+			},
+			"details": "https://example.com",
+			"place": {
+				"en": "[City, Country]",
+				"de": "[City, Country]",
+				"tr": "[City, Country]"
+			}
+		}
+	],
+	"experience": [
+		{
+			"timeline": "01.2020 - 12.2022",
+			"title": {
+				"en": "[Company]",
+				"de": "[Company]",
+				"tr": "[Company]"
+			},
+			"department": {
+				"en": "[Department / degree]",
+				"de": "[Department / degree]",
+				"tr": "[Department / degree]"
+			},
+			"role": {
+				"en": "[Role]",
+				"de": "[Role]",
+				"tr": "[Role]"
+			},
+			"details": {
+				"en": [
+					"[Achievement or task, one line]",
+					"[Achievement or task, one line]"
+				],
+				"de": [
+					"[Achievement or task, one line]",
+					"[Achievement or task, one line]"
+				],
+				"tr": [
+					"[Achievement or task, one line]",
+					"[Achievement or task, one line]"
+				]
+			},
+			"place": {
+				"en": "[City, Country]",
+				"de": "[City, Country]",
+				"tr": "[City, Country]"
+			}
+		}
+	],
+	"skills": {
+		"programming": {
+			"title": {
+				"en": "Programming",
+				"de": "Programmierung",
+				"tr": "Programlama"
+			},
+			"data": [
+				"[Skill]",
+				"[Skill]"
+			]
+		},
+		"frameworks": {
+			"title": {
+				"en": "Frameworks",
+				"de": "Frameworks",
+				"tr": "Frameworks"
+			},
+			"data": [
+				"[Skill]",
+				"[Skill]"
+			]
+		},
+		"database": {
+			"title": {
+				"en": "Databases",
+				"de": "Datenbanken",
+				"tr": "Veritabanları"
+			},
+			"data": [
+				"[Skill]",
+				"[Skill]"
+			]
+		},
+		"devops": {
+			"title": {
+				"en": "DevOps",
+				"de": "DevOps",
+				"tr": "DevOps"
+			},
+			"data": [
+				"[Skill]",
+				"[Skill]"
+			]
+		},
+		"documentation": {
+			"title": {
+				"en": "Documentation",
+				"de": "Dokumentation",
+				"tr": "Dokümantasyon"
+			},
+			"data": [
+				"[Skill]",
+				"[Skill]"
+			]
+		},
+		"os_platforms": {
+			"title": {
+				"en": "Operating Systems / Platforms",
+				"de": "Betriebssysteme / Plattformen",
+				"tr": "İşletim Sistemleri / Platformlar"
+			},
+			"data": [
+				"[Skill]",
+				"[Skill]"
+			]
+		},
+		"engines_tools": {
+			"title": {
+				"en": "Engines & Tools",
+				"de": "Engines & Werkzeuge",
+				"tr": "Motorlar ve Araçlar"
+			},
+			"data": [
+				"[Skill]",
+				"[Skill]"
+			]
+		},
+		"languages": {
+			"title": {
+				"en": "Languages",
+				"de": "Sprachen",
+				"tr": "Diller"
+			},
+			"data": {
+				"en": [
+					"[Skill]",
+					"[Skill]"
+				],
+				"de": [
+					"[Skill]",
+					"[Skill]"
+				],
+				"tr": [
+					"[Skill]",
+					"[Skill]"
+				]
+			}
+		},
+		"design_tools": {
+			"title": {
+				"en": "Design Tools",
+				"de": "Design-Werkzeuge",
+				"tr": "Tasarım Araçları"
+			},
+			"data": [
+				"[Skill]",
+				"[Skill]"
+			]
+		}
+	},
+	"portfolio": [
+		{
+			"title": {
+				"en": "[Project]",
+				"de": "[Project]",
+				"tr": "[Project]"
+			},
+			"timeline": {
+				"en": "01.2020 - 12.2022",
+				"de": "01.2020 - 12.2022",
+				"tr": "01.2020 - 12.2022"
+			},
+			"tools": [
+				"[Tool]",
+				"[Tool]"
+			],
+			"details": {
+				"en": [
+					"[Achievement or task, one line]"
+				],
+				"de": [
+					"[Achievement or task, one line]"
+				],
+				"tr": [
+					"[Achievement or task, one line]"
+				]
+			},
+			"link": "https://example.com",
+			"qr": ""
+		}
+	]
+}

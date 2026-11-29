@@ -1,0 +1,528 @@
+{
+	"name": "Example Person",
+	"document": {
+		"title": {
+			"en": "Curriculum Vitae",
+			"de": "Lebenslauf",
+			"tr": "Özgeçmiş"
+		}
+	},
+	"contact": {
+		"visibility": true,
+		"title": {
+			"en": "Personal Details",
+			"de": "Kontaktdaten",
+			"tr": "Bilgiler"
+		},
+		"value": {
+			"location": {
+				"visibility": true,
+				"title": {
+					"en": "Location",
+					"de": "Lokation",
+					"tr": "Konum"
+				},
+				"value": {
+					"en": "Example City, Country",
+					"de": "Example City, Country",
+					"tr": "Example City, Country"
+				}
+			},
+			"date_of_birth": {
+				"visibility": false,
+				"title": {
+					"en": "Date of Birth",
+					"de": "Geburtsdatum",
+					"tr": "Doğum Tarihi"
+				},
+				"value": {
+					"en": "01 January 1990",
+					"de": "01 January 1990",
+					"tr": "01 January 1990"
+				}
+			},
+			"gender": {
+				"visibility": false,
+				"title": {
+					"en": "Gender",
+					"de": "Geschlecht",
+					"tr": "Cinsiyet"
+				},
+				"value": {
+					"en": "[Gender]",
+					"de": "[Gender]",
+					"tr": "[Gender]"
+				}
+			},
+			"citizenship": {
+				"visibility": false,
+				"title": {
+					"en": "Citizenship",
+					"de": "Staatangehörigkeit",
+					"tr": "Vatandaşlık"
+				},
+				"value": {
+					"en": "[Citizenship]",
+					"de": "[Citizenship]",
+					"tr": "[Citizenship]"
+				}
+			},
+			"phone": {
+				"visibility": true,
+				"title": {
+					"en": "Phone",
+					"de": "Telefon",
+					"tr": "Telefon"
+				},
+				"value": "+00 000 0000000"
+			},
+			"email": {
+				"visibility": true,
+				"title": {
+					"en": "Email",
+					"de": "Email",
+					"tr": "E-Posta"
+				},
+				"value": "person@example.com"
+			},
+			"current_profession": {
+				"visibility": false,
+				"title": {
+					"en": "Current Profession",
+					"de": "Aktuller Beruf",
+					"tr": "Mevcut Meslek"
+				},
+				"value": {
+					"en": "[Profession]",
+					"de": "[Profession]",
+					"tr": "[Profession]"
+				}
+			},
+			"linkedin": {
+				"visibility": true,
+				"title": {
+					"en": "Website",
+					"de": "Website",
+					"tr": "Website"
+				},
+				"value": "linkedin.com/in/example"
+			},
+			"github": {
+				"visibility": false,
+				"title": {
+					"en": "Website",
+					"de": "Website",
+					"tr": "Website"
+				},
+				"value": "github.com/example"
+			}
+		}
+	},
+	"education": {
+		"visibility": true,
+		"title": {
+			"en": "Education",
+			"de": "Bildung",
+			"tr": "Öğrenim"
+		},
+		"value": [
+			{
+				"visibility": true,
+				"timeline": {
+					"en": "01.2020 - 12.2022",
+					"de": "01.2020 - 12.2022",
+					"tr": "01.2020 - 12.2022"
+				},
+				"title": {
+					"en": "[University]",
+					"de": "[University]",
+					"tr": "[University]"
+				},
+				"department": {
+					"en": "[Department / degree]",
+					"de": "[Department / degree]",
+					"tr": "[Department / degree]"
+				},
+				"grade": "[Grade]",
+				"credits": "[Credits]",
+				"link": "https://example.com",
+				"details": {
+					"en": [
+						"[Achievement or task, one line]",
+						"[Achievement or task, one line]"
+					],
+					"de": [],
+					"tr": []
+				},
+				"place": {
+					"en": "[City, Country]",
+					"de": "[City, Country]",
+					"tr": "[City, Country]"
+				}
+			},
+			{
+				"visibility": false,
+				"timeline": "01.2020 - 12.2022",
+				"title": {
+					"en": "[University]",
+					"de": "[University]",
+					"tr": "[University]"
+				},
+				"department": {
+					"en": "[Department / degree]",
+					"de": "[Department / degree]",
+					"tr": "[Department / degree]"
+				},
+				"grade": "[Grade]",
+				"credits": "[Credits]",
+				"link": "https://example.com",
+				"details": {
+					"en": [
+						"[Achievement or task, one line]"
+					],
+					"de": [
+						"[Achievement or task, one line]"
+					],
+					"tr": [
+						"[Achievement or task, one line]"
+					],
+					"discard": []
+				},
+				"place": {
+					"en": "[City, Country]",
+					"de": "[City, Country]",
+					"tr": "[City, Country]"
+				}
+			}
+		]
+	},
+	"experience": {
+		"visibility": true,
+		"title": {
+			"en": "Related Work Experience",
+			"de": "Relevante Berufserfahrung",
+			"tr": "İlgili Deneyim"
+		},
+		"value": [
+			{
+				"visibility": true,
+				"timeline": "01.2020 - 12.2022",
+				"title": {
+					"en": "[Company]",
+					"de": "[Company]",
+					"tr": "[Company]"
+				},
+				"department": {
+					"en": "[Department / degree]",
+					"de": "[Department / degree]",
+					"tr": "[Department / degree]"
+				},
+				"role": {
+					"en": "[Role]",
+					"de": "[Role]",
+					"tr": "[Role]"
+				},
+				"details": {
+					"en": [
+						"[Achievement or task, one line]",
+						"[Achievement or task, one line]"
+					],
+					"de": [
+						"[Achievement or task, one line]",
+						"[Achievement or task, one line]"
+					],
+					"tr": [
+						"[Achievement or task, one line]",
+						"[Achievement or task, one line]"
+					]
+				},
+				"place": {
+					"en": "[City, Country]",
+					"de": "[City, Country]",
+					"tr": "[City, Country]"
+				}
+			},
+			{
+				"visibility": false,
+				"timeline": "01.2020 - 12.2022",
+				"title": {
+					"en": "[Company]",
+					"de": "[Company]",
+					"tr": "[Company]"
+				},
+				"department": {
+					"en": "[Department / degree]",
+					"de": "[Department / degree]",
+					"tr": "[Department / degree]"
+				},
+				"role": {
+					"en": "[Role]",
+					"de": "[Role]",
+					"tr": "[Role]"
+				},
+				"details": {
+					"en": [
+						"[Achievement or task, one line]",
+						"[Achievement or task, one line]"
+					],
+					"de": [],
+					"tr": []
+				},
+				"place": {
+					"en": "[City, Country]",
+					"de": "[City, Country]",
+					"tr": "[City, Country]"
+				}
+			}
+		]
+	},
+	"skills1": {
+		"visibility": true,
+		"title": {
+			"en": "Skills",
+			"de": "Fähigkeiten",
+			"tr": "Yetkinlikler"
+		},
+		"value": {
+			"programming": {
+				"title": {
+					"en": "Programming",
+					"de": "Programmierung",
+					"tr": "Programlama"
+				},
+				"data": [
+					"[Skill]",
+					"[Skill]"
+				]
+			},
+			"frameworks": {
+				"title": {
+					"en": "Frameworks",
+					"de": "Frameworks",
+					"tr": "Frameworks"
+				},
+				"data": [
+					"[Skill]",
+					"[Skill]"
+				]
+			},
+			"database": {
+				"title": {
+					"en": "Databases",
+					"de": "Datenbanken",
+					"tr": "Veritabanları"
+				},
+				"data": [
+					"[Skill]",
+					"[Skill]"
+				]
+			},
+			"devops": {
+				"title": {
+					"en": "DevOps",
+					"de": "DevOps",
+					"tr": "DevOps"
+				},
+				"data": [
+					"[Skill]",
+					"[Skill]"
+				]
+			},
+			"documentation": {
+				"title": {
+					"en": "Documentation",
+					"de": "Dokumentation",
+					"tr": "Dokümantasyon"
+				},
+				"data": [
+					"[Skill]",
+					"[Skill]"
+				]
+			},
+			"os_platforms": {
+				"title": {
+					"en": "Operating Systems",
+					"de": "Betriebssysteme",
+					"tr": "İşletim Sistemleri"
+				},
+				"data": [
+					"[Skill]",
+					"[Skill]"
+				]
+			},
+			"engines_tools": {
+				"title": {
+					"en": "Engines and Tools",
+					"de": "Engines and Werkzeuge",
+					"tr": "Motorlar ve Araçlar"
+				},
+				"data": [
+					"[Skill]",
+					"[Skill]"
+				]
+			},
+			"languages": {
+				"title": {
+					"en": "Natural Languages",
+					"de": "Sprachen",
+					"tr": "Diller"
+				},
+				"data": {
+					"en": [
+						"[Skill]",
+						"[Skill]"
+					],
+					"de": [
+						"[Skill]",
+						"[Skill]"
+					],
+					"tr": [
+						"[Skill]",
+						"[Skill]"
+					]
+				}
+			}
+		},
+		"design_tools": {
+			"title": {
+				"en": "Design Tools",
+				"de": "Design-Werkzeuge",
+				"tr": "Tasarım Araçları"
+			},
+			"data": [
+				"[Skill]",
+				"[Skill]"
+			]
+		}
+	},
+	"skills": {
+		"visibility": true,
+		"title": {
+			"en": "Software Experience",
+			"de": "Relevante Berufserfahrung",
+			"tr": "İlgili Deneyim"
+		},
+		"value": [
+			{
+				"visibility": true,
+				"title": {
+					"en": "[Skill group]",
+					"de": "[Skill group]",
+					"tr": "[Skill group]"
+				},
+				"tools": [
+					"[Tool]",
+					"[Tool]"
+				],
+				"details": {
+					"en": [
+						"[Achievement or task, one line]",
+						"[Achievement or task, one line]"
+					],
+					"de": [],
+					"tr": []
+				}
+			},
+			{
+				"visibility": true,
+				"title": {
+					"en": "[Skill group]",
+					"de": "[Skill group]",
+					"tr": "[Skill group]"
+				},
+				"tools": [
+					"[Tool]",
+					"[Tool]"
+				],
+				"details": {
+					"en": [
+						"[Achievement or task, one line]",
+						"[Achievement or task, one line]"
+					],
+					"de": [],
+					"tr": []
+				}
+			}
+		]
+	},
+	"projects": {
+		"visibility": true,
+		"title": {
+			"en": "Projects and Portfolio",
+			"de": "Projekte und Forschungserfahrung",
+			"tr": "Projeler ve Araştırma Deneyimi"
+		},
+		"value": [
+			{
+				"visibility": false,
+				"title": {
+					"en": "[Project]",
+					"de": "[Project]",
+					"tr": "[Project]"
+				},
+				"timeline": {
+					"en": "01.2020 - 12.2022",
+					"de": "01.2020 - 12.2022",
+					"tr": "01.2020 - 12.2022"
+				},
+				"tools": [
+					"[Tool]",
+					"[Tool]"
+				],
+				"details": {
+					"en": [
+						"[Achievement or task, one line]",
+						"[Achievement or task, one line]"
+					],
+					"de": [],
+					"tr": []
+				},
+				"link": "https://example.com",
+				"qr": ""
+			},
+			{
+				"visibility": true,
+				"title": {
+					"en": "[Project]",
+					"de": "[Project]",
+					"tr": "[Project]"
+				},
+				"timeline": {
+					"en": "01.2020 - 12.2022",
+					"de": "01.2020 - 12.2022",
+					"tr": "01.2020 - 12.2022"
+				},
+				"tools": {
+					"en": [
+						"[Tool]",
+						"[Tool]"
+					],
+					"de": [
+						"[Tool]",
+						"[Tool]"
+					],
+					"tr": [
+						"[Tool]",
+						"[Tool]"
+					]
+				},
+				"details": {
+					"en": [
+						"[Achievement or task, one line]",
+						"[Achievement or task, one line]"
+					],
+					"de": [
+						"[Achievement or task, one line]",
+						"[Achievement or task, one line]"
+					],
+					"tr": [
+						"[Achievement or task, one line]",
+						"[Achievement or task, one line]"
+					]
+				},
+				"link": "https://example.com",
+				"qr": ""
+			}
+		]
+	}
+}
