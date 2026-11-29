@@ -38,6 +38,8 @@ node_modules
 /.svelte-kit
 /build
 /.build-stage/
+# the built site (scripts/build_static.py); committed on the deploy branch only, with git add -f
+/docs/
 
 # OS
 .DS_Store

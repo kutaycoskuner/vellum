@@ -12,7 +12,7 @@
 
 	// a journal-style scientific article from one markdown file: the frontmatter holds title,
 	// authors, dates and abstract (full width on page 1), the markdown body flows in two columns.
-	// The file is .data/article.md, or .data/<path> with /article?file=<path>. Format: docs/article.md
+	// The file is .data/article.md, or .data/<path> with /article?file=<path>. Format: guide/article.md
 	interface Author {
 		name: string;
 		affiliations?: number[]; // numbers into `affiliations`, from 1

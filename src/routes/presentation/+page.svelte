@@ -14,7 +14,7 @@
 	// slides from one markdown file: the frontmatter holds the cover and the settings (aspect
 	// ratio, colours, title style, font), "# " starts a section, "## " a slide. Cover, contents,
 	// section dividers and the reference slides are made from it. The file is
-	// .data/presentation.md, or .data/<path> with /presentation?file=<path>. Format: docs/presentation.md
+	// .data/presentation.md, or .data/<path> with /presentation?file=<path>. Format: guide/presentation.md
 	interface Colors {
 		background: string;
 		text: string;

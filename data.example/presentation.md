@@ -1,5 +1,5 @@
 ---
-# /presentation: slides from markdown. Every key is shown here; docs/presentation.md explains them
+# /presentation: slides from markdown. Every key is shown here; guide/presentation.md explains them
 title: 'Public Squares as Shared Space: A Reading of Three Cities'
 subtitle: ''                          # optional second title line on the cover
 header:                               # cover lines above the title, small capitals

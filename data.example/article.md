@@ -1,5 +1,5 @@
 ---
-# /article: journal-style scientific article. Every key is shown here; docs/article.md explains them
+# /article: journal-style scientific article. Every key is shown here; guide/article.md explains them
 title: Paginating Print Documents in the Browser with Block-Level Layout
 shortTitle: Block-level pagination in the browser   # running head on pages 2+
 language: en                                         # en | de | tr: fixed words and date format
